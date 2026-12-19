@@ -1,0 +1,812 @@
+.jh-root {
+  --jh-divider: color-mix(in srgb, var(--text-normal) 10%, transparent);
+  --jh-col-divider: color-mix(in srgb, var(--text-normal) 55%, transparent);
+  --jh-card-border: color-mix(in srgb, var(--text-normal) 14%, transparent);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 !important;
+  overflow: hidden;
+  background: var(--background-primary);
+}
+
+/* Reset Obsidian theme default button borders/shadows inside our plugin UI */
+.jh-root button,
+.jh-picker-popover button {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  margin: 0;
+  font-family: var(--font-interface);
+}
+
+/* ==================== Compact Action Buttons ==================== */
+
+.jh-root .jh-mini-btn,
+.jh-picker-popover .jh-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 5px !important;
+  border-radius: 5px;
+  background: transparent !important;
+  color: var(--text-muted);
+  cursor: pointer;
+  height: 24px;
+  min-width: 24px;
+}
+
+.jh-root .jh-mini-btn:hover,
+.jh-picker-popover .jh-mini-btn:hover {
+  background: var(--background-modifier-hover) !important;
+  color: var(--text-normal);
+}
+
+.jh-root .jh-mini-btn.is-active {
+  background: var(--interactive-accent) !important;
+  color: var(--text-on-accent);
+}
+
+/* ==================== Two-Column Workspace ==================== */
+
+.jh-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ==================== Right Column: Periodic Journals ==================== */
+
+.jh-journal-col {
+  flex: 1 1 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--background-primary);
+}
+
+.jh-workspace.has-today-col .jh-journal-col {
+  flex: 0 0 40%;
+  min-width: 280px;
+  max-width: 540px;
+}
+
+.jh-journal-head {
+  flex-shrink: 0;
+  min-height: 41px;
+  box-sizing: border-box;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--jh-divider);
+  background: var(--background-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jh-journal-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.jh-board {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px 24px;
+  gap: 10px;
+}
+
+.jh-workspace.has-today-col .jh-board {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.jh-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.jh-layout-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .jh-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.jh-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--jh-card-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  overflow: hidden;
+  min-height: 0;
+  max-height: 52vh;
+}
+
+.jh-layout-stack .jh-card,
+.jh-workspace.has-today-col .jh-card {
+  width: 100%;
+  max-width: 920px;
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.jh-layout-stack .jh-card-body,
+.jh-workspace.has-today-col .jh-card-body {
+  flex: 0 0 auto;
+  overflow-y: visible;
+}
+
+.jh-card.is-collapsed {
+  min-height: 0;
+  max-height: none;
+}
+
+.jh-card.is-editing {
+  border-color: var(--interactive-accent);
+}
+
+.jh-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--jh-divider);
+  flex-shrink: 0;
+}
+
+.jh-card.is-collapsed .jh-card-head {
+  border-bottom: none;
+}
+
+.jh-card-head-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.jh-card-head-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.jh-root .jh-fold-btn {
+  padding: 2px !important;
+  min-width: 20px;
+  height: 20px;
+  color: var(--text-faint);
+}
+
+.jh-root .jh-fold-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jh-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.jh-tier-yearly {
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--color-purple);
+}
+
+.jh-tier-monthly {
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--color-blue);
+}
+
+.jh-tier-weekly {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-orange);
+}
+
+.jh-tier-daily {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-green);
+}
+
+.jh-card-steppers {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-left: 2px;
+}
+
+.jh-root .jh-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 5px;
+  padding: 2px 4px !important;
+  height: auto;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-normal);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jh-root .jh-card-title:hover {
+  background: var(--background-modifier-hover) !important;
+  color: var(--interactive-accent);
+}
+
+.jh-title-caret {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-faint);
+}
+
+.jh-title-caret svg {
+  width: 12px;
+  height: 12px;
+}
+
+.jh-card-subtitle {
+  font-size: 12px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jh-save-status {
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.jh-root .jh-create-btn {
+  height: 22px;
+  padding: 0 7px !important;
+  border-radius: 5px;
+  background: transparent !important;
+  color: var(--interactive-accent);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.jh-root .jh-create-btn:hover {
+  background: var(--background-modifier-hover) !important;
+}
+
+/* ==================== Card Body ==================== */
+
+.jh-card-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px;
+  transition: opacity 120ms ease;
+}
+
+.jh-card-body.is-loading {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.jh-preview {
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+}
+
+.jh-preview > :first-child {
+  margin-top: 0;
+}
+
+.jh-preview > :last-child {
+  margin-bottom: 0;
+}
+
+.jh-blank-body {
+  color: var(--text-faint);
+  font-size: 12.5px;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.jh-blank-body:hover {
+  color: var(--text-muted);
+}
+
+/* ==================== In-Place Live Preview & Fallback Editor ==================== */
+
+.jh-live-editor {
+  width: 100%;
+  padding: 2px 0;
+}
+
+.jh-live-editor .cm-editor {
+  background: transparent;
+  outline: none !important;
+}
+
+.jh-live-editor .cm-editor.cm-focused {
+  outline: none !important;
+}
+
+.jh-live-editor .cm-scroller {
+  overflow: visible !important;
+  padding: 0 !important;
+  font-family: var(--font-text);
+  line-height: var(--line-height-normal);
+}
+
+.jh-live-editor .cm-sizer {
+  margin: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+}
+
+.jh-live-editor .cm-content {
+  padding: 2px 0 !important;
+  min-height: 44px;
+}
+
+.jh-live-editor .cm-gutters {
+  display: none !important;
+}
+
+.jh-editor-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.jh-editor-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary-alt);
+  color: var(--text-normal);
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+.jh-editor-textarea:focus {
+  border-color: var(--interactive-accent);
+}
+
+/* ==================== Floating Date Picker Popover ==================== */
+
+.jh-picker-popover {
+  position: fixed;
+  z-index: 9999;
+  width: 260px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.jh-picker-weekly {
+  width: 276px;
+}
+
+.jh-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 4px;
+}
+
+.jh-picker-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.jh-picker-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.jh-picker-grid-weeks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.jh-picker-grid-7 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.jh-picker-dow-row {
+  margin-bottom: 4px;
+}
+
+.jh-picker-dow {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.jh-picker-popover .jh-picker-cell {
+  position: relative;
+  height: 28px;
+  padding: 0 4px !important;
+  border-radius: 6px;
+  background: transparent !important;
+  color: var(--text-normal);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.jh-picker-popover .jh-picker-day-cell {
+  height: 28px;
+  padding: 0 !important;
+}
+
+.jh-picker-popover .jh-picker-cell:hover {
+  background: var(--background-modifier-hover) !important;
+}
+
+.jh-picker-popover .jh-picker-cell.is-outside {
+  color: var(--text-faint);
+}
+
+.jh-picker-popover .jh-picker-cell.is-today {
+  border: 1px solid var(--interactive-accent) !important;
+  font-weight: 600;
+}
+
+.jh-picker-popover .jh-picker-cell.is-selected {
+  background: var(--interactive-accent) !important;
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+
+.jh-picker-cell.has-note::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-green);
+}
+
+.jh-picker-cell.is-selected.has-note::after {
+  background: var(--text-on-accent);
+}
+
+.jh-picker-foot {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--background-modifier-border);
+  display: flex;
+  justify-content: center;
+}
+
+.jh-picker-popover .jh-picker-now-btn {
+  width: 100%;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--background-secondary) !important;
+  color: var(--text-normal);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.jh-picker-popover .jh-picker-now-btn:hover {
+  background: var(--background-modifier-hover) !important;
+  color: var(--interactive-accent);
+}
+
+/* ==================== Left Primary Column: Today Focus & Synced Blocks ==================== */
+
+.jh-today-col {
+  flex: 1 1 60%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--jh-col-divider);
+  background: var(--background-primary);
+  transition: opacity 120ms ease;
+}
+
+.jh-today-col.is-loading {
+  opacity: 0.55;
+}
+
+.jh-today-head {
+  flex-shrink: 0;
+  min-height: 41px;
+  box-sizing: border-box;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--jh-divider);
+  background: var(--background-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jh-today-title-left {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.jh-today-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.jh-today-date-chip {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.jh-today-filters {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.jh-root .jh-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px !important;
+  border-radius: 6px;
+  background: transparent !important;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.jh-root .jh-filter-chip:hover {
+  background: var(--background-modifier-hover) !important;
+  color: var(--text-normal);
+}
+
+.jh-root .jh-filter-chip.is-active {
+  background: var(--background-modifier-hover) !important;
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.jh-filter-count {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.jh-today-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jh-today-empty {
+  padding: 36px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+.jh-sync-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jh-sync-section-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.jh-sync-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.jh-sync-section-count {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.jh-sync-card {
+  border: 1px solid var(--jh-card-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  overflow: hidden;
+  transition: border-color 120ms ease;
+}
+
+.jh-sync-card:hover {
+  border-color: color-mix(in srgb, var(--interactive-accent) 45%, var(--jh-card-border));
+}
+
+.jh-sync-card.is-editing {
+  border-color: var(--interactive-accent);
+}
+
+.jh-sync-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 12px 2px;
+}
+
+.jh-sync-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.jh-root .jh-sync-source {
+  padding: 0 !important;
+  height: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jh-root .jh-sync-source:hover {
+  color: var(--interactive-accent);
+  text-decoration: underline;
+}
+
+.jh-sync-crumb {
+  font-size: 11.5px;
+  color: var(--text-faint);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jh-sync-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jh-sync-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.jh-sync-badge.is-progress {
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--color-blue);
+}
+
+.jh-sync-badge.is-overdue {
+  background: rgba(239, 68, 68, 0.13);
+  color: var(--color-red);
+}
+
+.jh-sync-badge.is-today {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--color-green);
+}
+
+.jh-sync-badge.is-mention {
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--color-purple);
+}
+
+.jh-sync-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.jh-sync-card-body {
+  padding: 4px 12px 9px;
+}
+
+.jh-sync-preview {
+  font-size: 13px;
+}
+
+.jh-sync-preview ul,
+.jh-sync-preview ol {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.jh-sync-preview h1,
+.jh-sync-preview h2,
+.jh-sync-preview h3,
+.jh-sync-preview h4 {
+  margin-top: 0;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.jh-sync-textarea {
+  min-height: 76px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 960px) {
+  .jh-workspace.has-today-col {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .jh-workspace.has-today-col .jh-journal-col,
+  .jh-workspace.has-today-col .jh-today-col {
+    flex: 0 0 auto;
+    max-width: none;
+    min-width: 0;
+    overflow-y: visible;
+    border-right: none;
+  }
+
+  .jh-workspace.has-today-col .jh-journal-col {
+    border-top: 1px solid var(--jh-col-divider);
+  }
+
+  .jh-workspace.has-today-col .jh-board,
+  .jh-workspace.has-today-col .jh-today-body {
+    overflow-y: visible;
+  }
+}

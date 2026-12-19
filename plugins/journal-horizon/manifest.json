@@ -1,0 +1,9 @@
+{
+  "id": "journal-horizon",
+  "name": "Journal Horizon",
+  "version": "0.2.0",
+  "minAppVersion": "1.4.0",
+  "description": "双栏 Obsidian 日记与今日聚焦工作台：左栏聚合进行中、今日待办、今日关联与逾期条目并支持实时双向同步编辑；右栏独立切换和编辑年/月/周/日周期日记。",
+  "author": "Bryan",
+  "isDesktopOnly": false
+}
